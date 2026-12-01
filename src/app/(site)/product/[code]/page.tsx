@@ -6,6 +6,7 @@ import { Gallery } from "@/components/site/Gallery";
 import { ProductActions } from "@/components/site/ProductActions";
 import { ProductCard } from "@/components/site/ProductCard";
 import { SaveButton } from "@/components/site/SaveButton";
+import { ShareButton } from "@/components/site/ShareButton";
 import { getProductByCode, getSimilar } from "@/lib/data/catalogue";
 import { getSettings, getCurrentRates } from "@/lib/data/site";
 import { getSavedIds } from "@/lib/data/saved";
@@ -16,7 +17,15 @@ type Props = { params: Promise<{ code: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProductByCode((await params).code);
-  return p ? { title: p.name, description: p.description ?? undefined } : { title: "Design not found" };
+  if (!p) return { title: "Design not found" };
+  const cover = p.images[0]?.media_id;
+  const image = cover ? `/api/media/${cover}` : "/brand/share-default.png";
+  const description = p.description ?? `${p.name} (${p.code}) from the GNS Jewellers catalogue.`;
+  return {
+    title: p.name, description,
+    openGraph: { type: "website", title: p.name, description, url: `/product/${p.code}`, images: [{ url: image, alt: p.name }] },
+    twitter: { card: "summary_large_image", title: p.name, description, images: [image] },
+  };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -54,7 +63,12 @@ export default async function ProductPage({ params }: Props) {
         <div>
           <div className="flex items-start justify-between gap-4">
             <h1 className="text-[40px] sm:text-[52px]">{p.name}</h1>
-            {!isDraft ? <SaveButton productId={p.id} productName={p.name} initialSaved={saved.has(p.id)} size="md" /> : null}
+            {!isDraft ? (
+              <div className="flex shrink-0 items-center gap-2">
+                <ShareButton path={`/product/${p.code}`} title={p.name} text={`${p.name} (${p.code}) — ${settings.shop_name}${p.estimated_price === null ? "" : `, approx. ${formatINR(p.estimated_price)}`}`} />
+                <SaveButton productId={p.id} productName={p.name} initialSaved={saved.has(p.id)} size="md" />
+              </div>
+            ) : null}
           </div>
           {p.collection_name ? (
             <p className="mt-2">From the <Link href={`/collections/${p.collection_slug}`} className="font-semibold text-burgundy hover:underline">{p.collection_name}</Link></p>

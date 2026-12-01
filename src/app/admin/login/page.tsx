@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Icon } from "@/components/ui/Icon";
 import { getCurrentUser, isCurrentUserAdmin } from "@/lib/auth";
 import { GoogleSignInButton } from "@/components/site/GoogleSignInButton";
 import Link from "next/link";
@@ -14,7 +13,8 @@ export default async function AdminLogin({ searchParams }: { searchParams: Promi
   return (
     <main className="grid min-h-screen place-items-center bg-[#3f0d0c] p-6">
       <div className="w-full max-w-md rounded-lg bg-card p-8 text-center shadow-[var(--shadow-modal)]">
-        <Icon name="lotus-logo" size={44} className="mx-auto text-burgundy" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- static brand artwork */}
+        <img src="/brand/logo.png" alt="GNS Jewellers" width={1431} height={565} className="mx-auto h-16 w-auto" />
         <h1 className="mt-2 text-[34px]">Admin Portal</h1>
         <p className="mt-2 text-muted">Sign in with the Google account the shop has authorised.</p>
         {error ? <p role="alert" className="mt-4 rounded bg-cancel-bg px-3 py-2 text-[14px] text-cancel-ink">Sign-in didn&apos;t complete. Please try again.</p> : null}

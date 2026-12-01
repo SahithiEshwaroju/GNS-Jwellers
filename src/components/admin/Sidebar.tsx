@@ -63,7 +63,8 @@ export function Sidebar({ email, newEnquiries, shopName }: { email: string; newE
   );
   const brand = (
     <Link href="/admin" className="flex items-center gap-3">
-      <Icon name="lotus-logo" size={34} className="text-[#e8c9a0]" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- static brand artwork */}
+      <img src="/brand/logo-mark-light.png" alt="" width={490} height={565} className="h-10 w-auto" />
       <span>
         <span className="block font-display text-[24px] font-bold leading-none text-white">{shopName}</span>
         <span className="text-[12px] tracking-wide text-white/75">Admin Portal</span>
