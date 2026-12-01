@@ -19,7 +19,7 @@ export function AccountMenu({ user, isAdmin }: { user: { name: string | null; em
   }, []);
   return (
     <div ref={ref} className="relative">
-      <button type="button" className="grid h-11 w-11 place-items-center hover:text-burgundy" aria-label="Account" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button type="button" className="grid h-10 w-10 place-items-center hover:text-burgundy sm:h-11 sm:w-11" aria-label="Account" aria-expanded={open} onClick={() => setOpen(!open)}>
         <Icon name="user" size={20} />
       </button>
       {open ? (

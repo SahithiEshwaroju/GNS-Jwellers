@@ -22,7 +22,7 @@ export function HeaderSearch() {
           <Icon name="search" />
         </button>
       </form>
-      <button type="button" className="grid h-11 w-11 place-items-center text-espresso hover:text-burgundy xl:hidden" aria-label={open ? "Close search" : "Search jewellery"} aria-expanded={open} aria-controls="search-bar" onClick={() => setOpen(!open)}>
+      <button type="button" className="grid h-10 w-10 place-items-center text-espresso hover:text-burgundy sm:h-11 sm:w-11 xl:hidden" aria-label={open ? "Close search" : "Search jewellery"} aria-expanded={open} aria-controls="search-bar" onClick={() => setOpen(!open)}>
         <Icon name={open ? "close-x" : "search"} size={20} />
       </button>
       {open ? (

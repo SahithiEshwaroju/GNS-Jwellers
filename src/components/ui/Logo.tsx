@@ -10,7 +10,7 @@ export function Logo({ name, light = false, href = "/", uploadedId, mark = false
   return (
     <Link href={href} className={`inline-flex items-center ${className}`} aria-label={`${name} — home`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- static brand artwork / authorised redirect */}
-      <img src={src} alt="" {...dims} className={mark ? "h-10 w-auto" : "h-8 w-auto sm:h-10 lg:h-12"} />
+      <img src={src} alt="" {...dims} className={mark ? "h-10 w-auto" : "h-8 w-auto max-w-full sm:h-10 lg:h-12"} />
     </Link>
   );
 }
