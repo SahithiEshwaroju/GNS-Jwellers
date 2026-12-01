@@ -1,0 +1,70 @@
+Last updated: 1 December 2026
+
+This Privacy Policy explains what personal information GNS Jewellers ("we", "us") collects through this website, why we collect it, and the choices you have. By using this website you agree to this policy.
+
+1. WHAT WE COLLECT
+
+a) When you send an enquiry (including a custom jewellery enquiry): your name, mobile number, email address (optional), the designs you are asking about, your questions, and any message or customisation details you type.
+
+b) When you sign in with Google to save designs: your name, email address and profile photo as provided by Google, and the list of designs you have saved. We never see or store your Google password.
+
+c) When you place an order with us: your name, mobile number, email and address (if you give them), delivery date, and order details, recorded by our staff.
+
+d) Technical and usage information: basic information such as which designs are viewed, so we can understand what customers like. We do not use advertising trackers.
+
+2. HOW WE USE IT
+
+- To reply to your enquiries, usually on WhatsApp, phone or email.
+- To prepare, confirm and deliver your orders.
+- To show you your saved designs.
+- To keep the website secure and working, and to improve our catalogue.
+
+We do not sell your personal information, and we do not use it for third-party advertising.
+
+3. WHATSAPP
+
+When you choose "Enquire on WhatsApp", the website opens WhatsApp with a message prepared for you. The message is sent only when you press send. WhatsApp is operated by Meta and is subject to its own terms and privacy policy.
+
+4. COOKIES
+
+We use only essential cookies, needed to keep you signed in and keep the website secure. We do not use advertising or tracking cookies. You can block cookies in your browser, but signing in and saved designs will not work without them.
+
+5. SERVICE PROVIDERS WHO HELP US RUN THE WEBSITE
+
+We use trusted providers to run the website. They process information only for that purpose:
+- Supabase: database and sign-in.
+- Cloudflare: storage of product and website photos.
+- Netlify: website hosting.
+- Google: "Sign in with Google", and an AI service that helps our staff read catalogue photos and draft replies. When a reply is drafted, your name, the designs you asked about and the questions asked may be shared with the AI service. Your mobile number and email are not shared with it.
+
+Some of these providers store data outside India. We choose providers that protect data with industry-standard security.
+
+6. HOW LONG WE KEEP IT
+
+We keep enquiry and order records for as long as needed to serve you, to meet legal, tax and accounting duties, and to resolve disputes. Saved designs are kept until you remove them or ask us to delete your account.
+
+7. SECURITY
+
+Access to customer information is limited to authorised staff, and data is protected in transit and at rest by our providers. No system is completely secure, so we cannot guarantee absolute security.
+
+8. YOUR RIGHTS
+
+You may ask us to:
+- tell you what personal information we hold about you,
+- correct anything that is wrong,
+- delete your information (we may need to keep some records where the law requires),
+- withdraw your consent at any time.
+
+To do any of these, contact us using the details below. We will respond within a reasonable time and in line with applicable Indian law, including the Digital Personal Data Protection Act, 2023.
+
+9. CHILDREN
+
+This website is intended for adults. We do not knowingly collect information from children under 18 without a parent or guardian's consent.
+
+10. CHANGES
+
+We may update this policy from time to time. The "Last updated" date at the top shows when it last changed. Continued use of the website means you accept the updated policy.
+
+11. CONTACT AND GRIEVANCES
+
+For questions, requests or complaints about your personal information, contact GNS Jewellers using the phone number, WhatsApp number or address shown at the bottom of this website.

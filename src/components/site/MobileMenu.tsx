@@ -25,7 +25,7 @@ export function MobileMenu({ categories }: { categories: { name: string; slug: s
   const link = "block border-b border-line px-3 py-3 text-[16px]";
   return (
     <>
-      <button type="button" className="grid h-11 w-11 place-items-center" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+      <button type="button" className="grid h-10 w-10 place-items-center sm:h-11 sm:w-11" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
         <Icon name={open ? "close-x" : "menu-hamburger"} size={22} />
       </button>
       {open ? (

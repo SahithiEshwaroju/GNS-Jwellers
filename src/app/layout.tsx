@@ -24,7 +24,10 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(publicEnv.siteUrl),
     title: { default: TITLE, template: "%s · GNS Jewellers" },
     description: DESCRIPTION,
-    icons: { icon: "/brand/logo-mark.png" },
+    icons: {
+      icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" }, { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" }],
+      apple: "/brand/apple-touch-icon.png",
+    },
     openGraph: { type: "website", siteName: "GNS Jewellers", title: TITLE, description: DESCRIPTION, images: [{ url: image, width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [image] },
   };
