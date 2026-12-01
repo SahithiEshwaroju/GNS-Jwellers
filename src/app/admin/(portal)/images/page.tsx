@@ -26,7 +26,7 @@ export default async function ImagesPage({ searchParams }: { searchParams: Promi
       s("custom_hero", "Workshop photo", "About 1200 × 750 px"), s("custom_example_1", "Example 1", "Square"), s("custom_example_2", "Example 2", "Square"), s("custom_example_3", "Example 3", "Square"),
     ] },
     about: { label: "About Us page", note: "Shop or owner photo.", slots: [s("about", "Shop / owner photo", "About 1200 × 750 px")] },
-    logo: { label: "Logo & sharing", note: "Optional. The lotus mark is used when no logo is uploaded.", slots: [s("logo", "Logo", "PNG with transparent background"), s("share", "Sharing image", "1200 × 630 px, shown when the site link is shared")] },
+    logo: { label: "Logo & sharing", note: "Optional. The built-in GNS logo is used until you upload one (it replaces the logo in the website header).", slots: [s("logo", "Logo", "PNG with transparent background"), s("share", "Sharing image", "1200 × 630 px. Shown as the preview when the website link is shared (WhatsApp, Facebook…). A branded default is used until you upload one.")] },
   };
   const tab = t && tabs[t] ? t : "home";
   return (

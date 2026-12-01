@@ -261,6 +261,13 @@ const ICONS = {
   "sw": "1.6",
   "body": "<path d=\"M12 5v14M5 12h14\"/>"
  },
+ "share": {
+  "viewBox": "0 0 24 24",
+  "fill": "none",
+  "stroke": "currentColor",
+  "sw": "1.6",
+  "body": "<circle cx=\"18\" cy=\"5.5\" r=\"2.5\"></circle><circle cx=\"6\" cy=\"12\" r=\"2.5\"></circle><circle cx=\"18\" cy=\"18.5\" r=\"2.5\"></circle><path d=\"m8.2 10.8 7.6-4M8.2 13.2l7.6 4\"></path>"
+ },
  "search": {
   "viewBox": "0 0 24 24",
   "fill": "none",

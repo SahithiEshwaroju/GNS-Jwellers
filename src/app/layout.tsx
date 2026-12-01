@@ -9,14 +9,26 @@ import "@fontsource/dm-sans/700.css";
 import "./globals.css";
 import { Suspense } from "react";
 import { publicEnv } from "@/lib/env";
+import { getSiteImages } from "@/lib/data/site";
 import { NavProgress } from "@/components/ui/NavProgress";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(publicEnv.siteUrl),
-  title: { default: "GNS Jewellers — Gold, Diamond & Silver Jewellery", template: "%s · GNS Jewellers" },
-  description: "Browse GNS Jewellers' catalogue of gold, diamond and silver jewellery with approximate prices, and enquire on WhatsApp.",
-  icons: { icon: "/icons/lotus-logo.svg" },
-};
+const TITLE = "GNS Jewellers — Gold, Diamond & Silver Jewellery";
+const DESCRIPTION = "Browse GNS Jewellers' catalogue of gold, diamond and silver jewellery with approximate prices, and enquire on WhatsApp.";
+
+// The "Sharing image" from Admin → Images is the link preview (WhatsApp, Facebook, …); a branded default is used until one is uploaded.
+export async function generateMetadata(): Promise<Metadata> {
+  let shareId: string | undefined;
+  try { shareId = (await getSiteImages()).share; } catch { /* fall back to the default image */ }
+  const image = shareId ? `/api/media/${shareId}` : "/brand/share-default.png";
+  return {
+    metadataBase: new URL(publicEnv.siteUrl),
+    title: { default: TITLE, template: "%s · GNS Jewellers" },
+    description: DESCRIPTION,
+    icons: { icon: "/brand/logo-mark.png" },
+    openGraph: { type: "website", siteName: "GNS Jewellers", title: TITLE, description: DESCRIPTION, images: [{ url: image, width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [image] },
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#540404", width: "device-width", initialScale: 1 };
 

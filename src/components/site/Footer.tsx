@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/ui/Logo";
 import { getSettings } from "@/lib/data/site";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -14,10 +15,9 @@ export async function Footer() {
   const link = "text-white/85 hover:text-white";
   return (
     <footer className="mt-16 bg-[#3f0d0c] text-white">
-      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.2fr]">
+      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
         <div>
-          <p className="font-display text-[36px] font-bold leading-none text-white">{s.shop_name}</p>
-          <p className="mt-2 text-[10px] uppercase tracking-[0.3em] text-white/80">{s.tagline}</p>
+          <Logo name={s.shop_name} light className="-ml-1" />
           <address className="mt-5 space-y-1 text-[14px] not-italic text-white/85">
             {s.address ? <p className="whitespace-pre-line">{s.address}</p> : null}
             {s.phone ? <p>Phone: {s.phone}</p> : null}
@@ -42,10 +42,6 @@ export async function Footer() {
             {wa ? <li><a className={link} href={wa} target="_blank" rel="noopener noreferrer">Contact on WhatsApp</a></li> : null}
             <li><Link className={link} href="/about">About Us</Link></li>
           </ul>
-        </nav>
-        <nav aria-label="Staff">
-          <p className={head}>Staff</p>
-          <Link className={link} href="/admin">Admin portal →</Link>
         </nav>
         {socials.length ? (
           <nav aria-label="Follow us">
