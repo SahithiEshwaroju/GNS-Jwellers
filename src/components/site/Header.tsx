@@ -12,7 +12,7 @@ export async function Header() {
   const [settings, categories, user, admin, images] = await Promise.all([getSettings(), getCategories(), getCurrentUser(), isCurrentUserAdmin(), getSiteImages()]);
   const cats = categories.map((c) => ({ name: c.name, slug: c.slug }));
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-card/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-card/95 lg:backdrop-blur">
       <a href="#main" className="sr-only-focusable absolute left-2 top-2 z-50 rounded bg-burgundy px-3 py-2 text-white">Skip to content</a>
       <div className="wrap flex h-16 items-center justify-between gap-1 sm:gap-4 lg:h-[68px]">
         <div className="flex items-center lg:hidden">
