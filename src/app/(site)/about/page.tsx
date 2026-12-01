@@ -20,7 +20,7 @@ export default async function AboutPage() {
           <div>
             <p className="eyebrow">About Us</p>
             <h1 className="mt-3 text-[48px] sm:text-[60px]">{s.shop_name}</h1>
-            {s.about_intro ? <p className="mt-3 text-[18px] text-muted">{s.about_intro}</p> : null}
+            {s.about_intro ? <p className="mt-3 whitespace-pre-line text-[18px] text-muted">{s.about_intro}</p> : null}
           </div>
           <div className="aspect-[16/10] overflow-hidden rounded-md">
             <Photo mediaId={images.about} alt={`${s.shop_name} shop`} label="Shop photo" tint={1} />

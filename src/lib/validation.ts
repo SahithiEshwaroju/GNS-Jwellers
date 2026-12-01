@@ -162,7 +162,7 @@ export const siteSettingsSchema = z.object({
   brand_story: optText(1000),
   trust_highlights: optText(300),
   is_hallmarked: z.boolean(),
-  about_intro: optText(300),
+  about_intro: optText(40000), // ≈ 5,000 words
   about_story: optText(4000),
   about_values: optText(2000),
   instagram_url: optText(300).refine((v) => !v || v.startsWith("https://"), "Must start with https://"),

@@ -116,3 +116,11 @@ describe("productSchema numeric fields", () => {
     }
   });
 });
+
+describe("about introduction length", () => {
+  const ok = (len: number) => siteSettingsSchema.safeParse({ shop_name: "GNS", tagline: "t", hero_eyebrow: "e", hero_headline: "h", hero_text: "x", about_intro: "a".repeat(len), home_category_layout: "square", home_category_limit: 6, home_category_cols_mobile: 3, is_hallmarked: false });
+  it("allows about 5,000 words but not unlimited text", () => {
+    expect(ok(35000).success).toBe(true);
+    expect(ok(40001).success).toBe(false);
+  });
+});

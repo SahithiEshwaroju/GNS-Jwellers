@@ -59,7 +59,7 @@ export function ContentForm({ initial }: { initial: SiteSettingsRow }) {
         </section>
         <section className="admin-card space-y-4 p-5">
           <h2 className="text-[26px]">About Us page</h2>
-          {f("about_intro", "Introduction", { area: true, max: 300 })}
+          {f("about_intro", "Introduction", { area: true, rows: 10, max: 40000, hint: "Up to about 5,000 words. Press Enter for a new line or paragraph." })}
           {f("about_story", "Our story", { area: true, rows: 5, max: 4000 })}
           {f("about_values", "What we value", { area: true, rows: 4, max: 2000, hint: "One per line, e.g. “Craftsmanship: How pieces are made”" })}
         </section>
