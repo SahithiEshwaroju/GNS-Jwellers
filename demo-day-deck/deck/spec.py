@@ -166,4 +166,5 @@ def scope_placeholder(field: str, n: int) -> str:
 THEMES = {
     "dark": "Neon Grid — remix of the original: ink and paper pages, lime / lavender / peach cards, bold outlines.",
     "light": "Paper Studio — airy off-white pages, cobalt ink, coral and mint accents, soft shadows.",
+    "royal": "Royal — deep wine and ivory pages, antique-gold accents, serif headlines (made for jewellery brands).",
 }

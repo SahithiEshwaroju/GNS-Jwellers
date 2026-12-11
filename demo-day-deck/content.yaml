@@ -1,118 +1,106 @@
-# ─────────────────────────────────────────────────────────────────────────────
-#  Demo Day deck — the ONLY file you edit.
-#
-#  • Fill in the text between the quotes. Leave a field "" to show the template's
-#    [bracketed placeholder] in a muted "fill me" style.
-#  • Image paths are relative to this file (or to assets/). Drop screenshots in assets/.
-#  • Every slide also takes an optional `notes:` — your own "Say it like this" script.
-#    It goes into out/speaker_notes.pdf, never onto the slides.
-#  • Then run:  python generate.py
-# ─────────────────────────────────────────────────────────────────────────────
+# GNS Jewellers — Demo Day deck content.  (The blank template is in content.template.yaml.)
+# Run:  python generate.py            → out/deck.pdf
 
 meta:
-  theme: dark            # dark | light   (or override with: python generate.py --theme light)
+  theme: royal           # dark | light | royal
 
 slides:
-  # 01 / 11 • START — "We built something."
   start:
-    product_name: ""     # [Product name]
-    tagline: ""          # [What it helps people do]
-    fellow_names: ""     # [Fellow names]
-    team_name: ""        # [Team name]
-    notes: ""
+    product_name: "GNS Jewellers"
+    tagline: "A jewellery catalogue with live gold-rate prices and one-tap WhatsApp enquiries, run by the shop from its own admin portal."
+    fellow_names: ""     # ← add your names, e.g. "Name 1, Name 2"
+    team_name: "Team GNS"
+    notes: "Hi, we are [names]. We built GNS Jewellers to help shoppers see real designs with a price guide and enquire on WhatsApp, and to help the shop run all of it themselves."
 
-  # 02 / 11 • PRODUCT — "We help [user] do [task] with [product]."
   product:
-    user: ""             # [user]
-    task: ""             # [task]
-    product: ""          # [product] — leave empty to reuse start.product_name
-    screenshot: ""       # e.g. assets/home.png   [Product screenshot]
-    big_win: ""          # The big win: [What gets easier?]
-    notes: ""
+    user: "jewellery shoppers"
+    task: "see real designs with a price guide and enquire on WhatsApp"
+    product: ""
+    screenshot: "assets/gns/home.jpg"
+    big_win: "the shop changes today's gold rate once and every price on the site updates."
+    notes: "This is the live home page. Shoppers browse real designs, see an approximate price, and enquire on WhatsApp. The best part is for the shop: one rate update keeps every price current."
 
-  # 03 / 11 • DISCOVER — "This problem is real."
   problem:
-    who: ""              # 01 WHO? → [Who struggles?]
-    what_hurts: ""       # 02 WHAT HURTS? → [What happens today? Why is it hard?]
-    proof: ""            # 03 PROOF → [Real quote / research / observation]
-    surprise: ""         # What surprised us: [What we learned about the root cause]
-    notes: ""
+    who: "Families buying gold and silver, and the small shop team that answers them."
+    what_hurts: "Designs live in photos and chats. Rates change daily, so price lists go stale and enquiries get lost."
+    proof: "Our starting observation, not a survey yet: an assumption we will test in a customer pilot."
+    surprise: "a price can only ever be approximate; weight and the day's rate decide the final one."
+    notes: "We noticed the shop answers the same price and availability questions again and again. To be honest, this is an observation, not a survey; we will validate it with a pilot."
 
-  # 04 / 11 • DISCOVER — "Who is this actually for?"
   audience:
     user:
-      who: ""            # [Who uses it?]
-      need: ""           # [What do they need?]
+      who: "Shoppers on their phones"
+      need: "Real designs and a price idea before they call."
     decision_maker:
-      who: ""            # [Who pays or approves?]
-      why: ""            # [Why?]
+      who: "The shop owner and staff"
+      why: "Two admins set rates and confirm every final price."
     moment:
-      when: ""           # [When do they need it?]
-      success: ""        # [What is success?]
-    first_audience: ""   # Our first audience: [Specific group]
-    not_yet: ""          # • Not yet: [Other group]
+      when: "Choosing a piece for a wedding or festival"
+      success: "An enquiry arrives on WhatsApp with the design code."
+    first_audience: "customers of GNS Jewellers, Hyderabad"
+    not_yet: "online-only buyers who expect to pay on the site"
     notes: ""
 
-  # 05 / 11 • DECIDE — "Why did we pick this idea?"
   decide:
     option_a:
-      idea: ""           # [Idea]
-      why_not: ""        # [Why not?]
+      idea: "Keep posting photos on WhatsApp and Instagram"
+      why_not: "No search, stale prices, nothing saved."
     option_b:
-      idea: ""
-      why_not: ""
+      idea: "A full online store with checkout"
+      why_not: "Gold prices move daily; buyers want to talk before paying."
     pick:
-      idea: ""           # [Chosen idea]
-      why_wins: ""       # [Why it wins]
-    trade_off: ""        # The trade-off: [What we gave up]
-    evidence: ""         # • Evidence: [Why we decided]
+      idea: "Catalogue + live-rate prices + WhatsApp enquiry"
+      why_wins: "Keeps the personal conversation and adds a price guide."
+    trade_off: "no online payment"
+    evidence: "prices come from the day's rate and are always marked approximate"
     notes: ""
 
-  # 06 / 11 • SCOPE — "Small first. Useful first."   (1 to 5 rows)
   scope:
     rows:
-      - { need: "", feature: "", why: "" }   # [User need 1] → [Feature 1] [Why it matters]
-      - { need: "", feature: "", why: "" }
-      - { need: "", feature: "", why: "" }
-    not_in_v1: ""        # Not in version 1: [What can wait, and why]
+      - { need: "See what's available", feature: "Searchable catalogue", why: "Filters by category, collection, metal and karat" }
+      - { need: "Get a price idea", feature: "Approximate price + breakup", why: "Weight × today's rate + making charges + GST" }
+      - { need: "Reach the shop", feature: "Enquire on WhatsApp", why: "Message pre-written with the design code" }
+      - { need: "Run it without a developer", feature: "Private admin portal", why: "Rates, products, images, backup and a system check" }
+    not_in_v1: "online payment, order tracking and invoices — the shop confirms every final price."
     notes: ""
 
-  # 07 / 11 • DESIGN — "Three steps. One happy user."
   design:
-    start: { image: "", caption: "" }        # 01 START → [Entry screen]
-    do:    { image: "", caption: "" }        # 02 DO    → [Main action]
-    done:  { image: "", caption: "" }        # 03 DONE  → [Result screen]
-    design_detail: ""    # We changed [design detail] …
-    feedback: ""         # … after [feedback].
-    notes: ""
+    start: { image: "assets/gns/catalogue.jpg", caption: "Browse or search the catalogue" }
+    do:    { image: "assets/gns/design.jpg", caption: "Open a design: photos and price breakup" }
+    done:  { image: "assets/gns/enquire.jpg", caption: "Pick questions, send on WhatsApp" }
+    design_detail: "the phone menu and header"
+    feedback: "testing on a real phone showed them broken"
+    notes: "First the shopper browses or searches. Then they open a design and see the price breakup. Finally they tick their questions and the WhatsApp message is written for them."
 
-  # 08 / 11 • BUILD — "Built it. Broke it. Fixed it."
   build:
-    build: { tools: "", who: "" }            # [Tools + why] / [Who built what]
-    test:  { who_what: "", bug: "" }         # [Who tested / what] / [Bug or feedback]
-    fix:   { changed: "", retest: "" }       # [What changed] / [Retest result]
-    release_status: ""   # Release status: [Live link / hosting / blocker]
+    build:
+      tools: "Next.js on Netlify, Supabase with Google sign-in, Cloudflare R2 photos, Gemini AI helpers."
+      who: "Built with Claude Code; we decided, wrote content and tested."
+    test:
+      who_what: "73 automated tests, a security audit and real phone testing."
+      bug: "Dead search icon, squashed phone menu, an error on “27 g”."
+    fix:
+      changed: "Search on every screen, menu fixed, weight accepts “27Gm”."
+      retest: "Each fix retested before release."
+    release_status: "live at gns-jwellers.netlify.app"
     notes: ""
 
-  # 09 / 11 • DEMO — "Enough talking. Watch this."
   demo:
-    image: ""            # screenshot shown in the demo panel
-    link: ""             # https://… — shown as a clickable link + QR code
-    goal: ""             # Demo goal: [What the user achieves]
-    notes: ""
+    image: "assets/gns/home.jpg"
+    link: "https://gns-jwellers.netlify.app"
+    goal: "a shopper finds a design, sees an approximate price and sends a ready-made WhatsApp enquiry."
+    notes: "Imagine you are choosing earrings for a festival. Here is how you search, open a design and see the price breakup. And now you send a ready-made enquiry on WhatsApp."
 
-  # 10 / 11 • REFLECT — "What building taught us."
   reflect:
-    changed_mind: ""     # WE CHANGED OUR MIND → [Assumption + user insight]
-    levelled_up: ""      # WE LEVELLED UP → [Skill + mistake]
-    team: ""             # WE BUILT AS A TEAM → [Each person’s contribution]
-    start_again: ""      # If we started again: [One thing we would do differently]
+    changed_mind: "We assumed photos could pass through our server. Netlify's 6 MB limit sent them straight to storage."
+    levelled_up: "Security and testing. Mistake: our tests missed bugs only a real phone showed."
+    team: "We decided, wrote the content and tested on phones; Claude Code wrote and tested the code."
+    start_again: "talk to more real customers first."
     notes: ""
 
-  # 11 / 11 • NEXT — "This is just the beginning."
   next:
-    validate: ""         # 01 VALIDATE → [Next user / pilot]
-    improve: ""          # 02 IMPROVE → [Next fix + why]
-    grow: ""             # 03 GROW → [How we reach users]
-    contact: ""          # Questions? Feedback? / [Product link or contact]
-    notes: ""
+    validate: "A two-week pilot with real shop customers, counting enquiries."
+    improve: "A faster first load and the shop's own product photos."
+    grow: "Design links on WhatsApp and Instagram, and a QR code in the shop."
+    contact: "gns-jwellers.netlify.app"
+    notes: "Next we want to run a pilot, speed up the first load, and share design links where customers already are. Thank you!"

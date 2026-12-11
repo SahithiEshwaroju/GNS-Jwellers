@@ -27,6 +27,7 @@ FONT_FACES = [
     ("DD Inter", "Inter-SemiBold.woff2", 600), ("DD Inter", "Inter-Bold.woff2", 700),
     ("DD Grotesk", "SpaceGrotesk-500.woff2", 500), ("DD Grotesk", "SpaceGrotesk-600.woff2", 600),
     ("DD Grotesk", "SpaceGrotesk-700.woff2", 700),
+    ("DD Serif", "CormorantGaramond-600.woff2", 600), ("DD Serif", "CormorantGaramond-700.woff2", 700),
 ]
 
 # Shrinks every [data-fit] box's font until its content fits; reports boxes that still overflow at the minimum.

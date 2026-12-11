@@ -58,10 +58,24 @@ python generate.py --theme light
 |---|---|---|
 | `--content` | `content.yaml` | the content file |
 | `--out` | `out/deck.pdf` | the deck; notes and previews go next to it |
-| `--theme` | `meta.theme`, else `dark` | `dark` (Neon Grid) or `light` (Paper Studio) |
+| `--theme` | `meta.theme`, else `dark` | `dark` (Neon Grid), `light` (Paper Studio) or `royal` |
 | `--no-preview` | off | skip the PNG thumbnails |
 
 If Chromium lives somewhere unusual, point to it with `CHROMIUM_EXECUTABLE=/path/to/chrome python generate.py`.
+
+## PowerPoint version
+
+```bash
+pip install python-pptx
+```
+
+```bash
+python tools/pdf_to_pptx.py
+```
+
+This writes `out/deck.pptx`: one 16:9 slide per PDF page, shown as a full-bleed image, with the speaker notes
+attached. It looks identical everywhere, but the slide text can't be edited in PowerPoint. Edit `content.yaml`
+and regenerate instead. Needs Poppler's `pdftoppm`.
 
 ## Speaker notes
 
@@ -77,6 +91,7 @@ Themes are CSS variables in `templates/styles.css` (`[data-theme="dark"]`, `[dat
 - **dark (Neon Grid):** a remix of the original, with ink and paper pages, lime, lavender and peach cards, bold
   outlines and offset shadows.
 - **light (Paper Studio):** off-white pages, deep navy and cobalt ink, coral and mint accents, soft shadows.
+- **royal:** deep wine and ivory pages, antique-gold accents and Cormorant Garamond serif headlines.
 
 ## What the generator guarantees
 
@@ -104,7 +119,8 @@ Two details of the text check:
 ## Project layout
 
 ```
-content.yaml           ← the only file you edit (empty = raw template)
+content.yaml           ← the only file you edit (currently filled for GNS Jewellers)
+content.template.yaml  ← the blank template (copy it over content.yaml to start fresh)
 content.example.yaml   ← a filled, fictional example
 generate.py            ← CLI: validate → render → PDF → checks → notes → previews
 deck/spec.py           ← the locked template: page order, wording, placeholders, notes
