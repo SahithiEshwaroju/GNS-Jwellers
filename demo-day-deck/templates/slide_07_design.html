@@ -1,0 +1,15 @@
+<div class="flow">
+{% for st in s.steps %}
+  <article class="card {{ st.color }} step">
+    <div class="card-label"><span class="num">{{ st.num }}</span> {{ st.label }}</div>
+    {% if st.uri %}
+      {{ m.frame(st.uri, st.caption) }}
+      <div class="step-caption" data-fit data-min="14" data-label="07 DESIGN · {{ st.label|lower }} caption">{{ m.fill(st.caption) }}</div>
+    {% else %}
+      {{ m.frame(None, st.caption) }}
+    {% endif %}
+  </article>
+  {% if not loop.last %}<div class="flow-link" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12h30M24 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>{% endif %}
+{% endfor %}
+</div>
+{{ m.bottom(["We changed ", s.f.design_detail, " after ", s.f.feedback, "."], "07 DESIGN · design_detail / feedback") }}

@@ -1,0 +1,11 @@
+<div class="rows rows-{{ s.rows|length }}">
+{% for r in s.rows %}
+  <div class="row {{ r.color }}">
+    <div class="row-need" data-fit data-min="14" data-label="06 SCOPE · row {{ loop.index }} need">{{ m.fill(r.need) }}</div>
+    <div class="row-arrow">→</div>
+    <div class="row-feature" data-fit data-min="14" data-label="06 SCOPE · row {{ loop.index }} feature">{{ m.fill(r.feature) }}</div>
+    <div class="row-why" data-fit data-min="14" data-label="06 SCOPE · row {{ loop.index }} why">{{ m.fill(r.why) }}</div>
+  </div>
+{% endfor %}
+</div>
+{{ m.bottom(["Not in version 1: ", s.f.not_in_v1], "06 SCOPE · not_in_v1") }}

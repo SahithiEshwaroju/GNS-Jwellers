@@ -1,0 +1,33 @@
+{# A text slot: the team's value, or the template placeholder in "fill me" style. #}
+{% macro fill(f, cls="") -%}
+{%- if f.empty -%}<span class="ph {{ cls }}">{{ f.placeholder }}</span>{%- else -%}<span class="val {{ cls }}">{{ f.value }}</span>{%- endif -%}
+{%- endmacro %}
+
+{# A card: locked label + one or two body lines. color: c1 | c2 | c3 | neutral #}
+{% macro card(label, lines, color, fitlabel, extra_cls="", num=None) -%}
+<article class="card {{ color }} {{ extra_cls }}">
+  <div class="card-label">{% if num %}<span class="num">{{ num }}</span> {% endif %}{{ label }}</div>
+  <div class="card-body" data-fit data-min="14" data-label="{{ fitlabel }}">
+    {% for f in lines %}<p class="{{ 'lead' if loop.first else 'sub' }}">{{ fill(f) }}</p>{% endfor %}
+  </div>
+</article>
+{%- endmacro %}
+
+{# Browser-style frame for screenshots; placeholder text when no image was given. #}
+{% macro frame(uri, ph, kind="browser") -%}
+<div class="mock mock-{{ kind }}">
+  <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+  <div class="mock-screen">
+    {% if uri %}<img src="{{ uri }}" alt="">{% else %}<div class="mock-empty" data-fit data-min="14" data-label="image placeholder">{{ fill(ph) }}</div>{% endif %}
+  </div>
+</div>
+{%- endmacro %}
+
+{# Full-width strip above the progress bar. parts: list of (locked text | Field) #}
+{% macro bottom(parts, fitlabel) -%}
+<div class="bottomline" data-fit data-min="14" data-label="{{ fitlabel }}"><p>
+{%- for p in parts -%}
+{%- if p is string -%}<span class="locked">{{ p }}</span>{%- else -%}{{ fill(p) }}{%- endif -%}
+{%- endfor -%}
+</p></div>
+{%- endmacro %}

@@ -1,0 +1,197 @@
+/* Demo Day deck — shared styles. Fonts are injected by generate.py as @font-face rules (bundled files only). */
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #888; }
+body { font-family: "DD Inter", sans-serif; -webkit-font-smoothing: antialiased; font-kerning: normal; }
+/* contextual alternates map some glyphs (e.g. "[" ":") to private-use codes in the PDF text layer: keep them off */
+* { font-feature-settings: "calt" 0, "case" 0, "liga" 0; font-variant-ligatures: none; }
+
+/* ------------------------------------------------------------------ themes */
+/* Each theme defines tokens for a "dark" and a "light" page tone. */
+[data-theme="dark"] .tone-dark {
+  --bg: #15161D; --ink: #F7F5EF; --muted: #A9ACBA; --accent: #D8FA65; --accent-2: #C8B8FF;
+  --seg: #31333F; --seg-on: #D8FA65; --seg-here: #D8FA65;
+  --dots: rgba(247, 245, 239, .07);
+  --card-border: 0 solid transparent; --card-shadow: 7px 7px 0 rgba(247, 245, 239, .14);
+}
+[data-theme="dark"] .tone-light {
+  --bg: #F7F5EF; --ink: #15161D; --muted: #555869; --accent: #15161D; --accent-2: #8F78F5;
+  --seg: #DDDAD0; --seg-on: #15161D; --seg-here: #D8FA65;
+  --dots: rgba(21, 22, 29, .07);
+  --card-border: 2.5px solid #15161D; --card-shadow: 7px 7px 0 #15161D;
+}
+[data-theme="dark"] {
+  --c1: #D8FA65; --c2: #C8B8FF; --c3: #FFB98A; --neutral: #E6E7E0; --card-ink: #15161D;
+  --label-ink: #15161D; --radius: 26px; --title-font: "DD Grotesk", "DD Inter", sans-serif;
+  --frame-border: 2px solid #15161D; --hl: rgba(21, 22, 29, .13);
+}
+[data-theme="light"] .tone-dark {
+  --bg: #1C2140; --ink: #FFFFFF; --muted: #B5BAD6; --accent: #FF8A6B; --accent-2: #7DE2B8;
+  --seg: #353B66; --seg-on: #FFFFFF; --seg-here: #FF8A6B;
+  --dots: rgba(255, 255, 255, .06);
+  --card-border: 0 solid transparent; --card-shadow: 0 24px 50px -24px rgba(0, 0, 0, .55);
+}
+[data-theme="light"] .tone-light {
+  --bg: #FBFAF7; --ink: #1C2140; --muted: #5A5F7D; --accent: #2F4BFF; --accent-2: #FF8A6B;
+  --seg: #E3E1DA; --seg-on: #1C2140; --seg-here: #2F4BFF;
+  --dots: rgba(28, 33, 64, .05);
+  --card-border: 1px solid rgba(28, 33, 64, .08); --card-shadow: 0 22px 44px -26px rgba(28, 33, 64, .45);
+}
+[data-theme="light"] {
+  --c1: #E2E8FF; --c2: #FFE3D9; --c3: #D9F4E8; --neutral: #F0EFEA; --card-ink: #1C2140;
+  --label-ink: #2F4BFF; --radius: 22px; --title-font: "DD Grotesk", "DD Inter", sans-serif;
+  --frame-border: 1px solid rgba(28, 33, 64, .18); --hl: rgba(47, 75, 255, .16);
+}
+
+/* ------------------------------------------------------------------ page frame */
+.slide {
+  position: relative; width: 1280px; height: 720px; overflow: hidden;
+  display: grid; grid-template-rows: 26px auto 1fr 22px;
+  padding: 34px 56px 26px; background: var(--bg); color: var(--ink);
+  background-image: radial-gradient(var(--dots) 1.3px, transparent 1.4px); background-size: 28px 28px;
+  break-after: page; page-break-after: always;
+}
+.slide:last-child { break-after: auto; page-break-after: auto; }
+.topbar, .title, .content, .progress { position: relative; z-index: 2; }
+.topbar { display: flex; justify-content: space-between; align-items: center; font: 600 12.5px/1 "DD Inter"; letter-spacing: .14em; color: var(--muted); }
+.pagetag { letter-spacing: .12em; color: var(--ink); }
+.title {
+  font: 700 58px/1.14 var(--title-font); letter-spacing: -.025em; margin: 18px 0 22px; max-width: 920px;
+  max-height: 136px; overflow: hidden;
+}
+.content { display: flex; flex-direction: column; min-height: 0; }
+.progress { display: flex; gap: 8px; align-items: center; }
+.seg { flex: 1; height: 6px; border-radius: 6px; background: var(--seg); }
+.seg.on { background: var(--seg-on); }
+.seg.here { background: var(--seg-here); height: 8px; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--seg-on); }
+
+/* ------------------------------------------------------------------ text slots */
+.ph {
+  opacity: .62; font-style: italic; font-weight: 500;
+  text-decoration: underline dashed; text-decoration-thickness: 1.5px; text-underline-offset: .18em;
+}
+.locked { font-weight: 700; }
+
+/* ------------------------------------------------------------------ cards */
+.card {
+  position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  padding: 22px 24px 24px; border-radius: var(--radius); color: var(--card-ink);
+  border: var(--card-border); box-shadow: var(--card-shadow);
+}
+.c1 { background: var(--c1); } .c2 { background: var(--c2); } .c3 { background: var(--c3); } .neutral { background: var(--neutral); }
+.card-label { font: 700 13px/1.2 "DD Inter"; letter-spacing: .16em; color: var(--label-ink); flex: none; }
+.card-label .num {
+  display: inline-block; min-width: 30px; padding: 3px 7px; margin-right: 4px; border-radius: 999px;
+  background: var(--card-ink); color: var(--neutral); letter-spacing: .04em; text-align: center;
+}
+.card-body { flex: 1; min-height: 0; overflow: hidden; margin-top: 18px; font-size: 30px; display: flex; flex-direction: column; justify-content: safe flex-end; }
+/* 'safe': if text overflows it falls back to top alignment, so overflow is measurable (never clipped silently) */
+.card-body p + p { margin-top: .5em; }
+.lead { font: 600 1em/1.2 var(--title-font); letter-spacing: -.01em; }
+.sub { font: 450 .78em/1.38 "DD Inter"; }
+.lead .ph, .sub .ph { font-family: "DD Inter"; }
+
+.three { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding: 2px 8px 8px 2px; }
+.three .card:nth-child(2) { transform: translateY(10px); }
+
+.bottomline {
+  flex: none; margin-top: 22px; max-height: 58px; overflow: hidden; font-size: 19px; line-height: 1.4;
+  padding-left: 16px; border-left: 4px solid var(--seg-here); margin-bottom: 18px;
+}
+.bottomline .val { font-weight: 500; }
+
+/* ------------------------------------------------------------------ screenshot frames */
+.mock {
+  flex: 1; min-height: 0; margin-top: 16px; display: flex; flex-direction: column;
+  border-radius: 14px; overflow: hidden; border: var(--frame-border); background: #FFFFFF;
+}
+.mock-bar { flex: none; height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #EDEDE8; border-bottom: 1px solid rgba(0, 0, 0, .08); }
+.mock-bar i { width: 9px; height: 9px; border-radius: 50%; background: #FF6B5E; }
+.mock-bar i:nth-child(2) { background: #FFBD2E; } .mock-bar i:nth-child(3) { background: #28C840; }
+.mock-bar b { flex: 1; height: 12px; margin-left: 10px; border-radius: 6px; background: #FFFFFF; max-width: 60%; }
+.mock-screen { position: relative; flex: 1; min-height: 0; background: #F6F6F2; }
+.mock-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.mock-empty {
+  position: absolute; inset: 14px; display: flex; align-items: center; justify-content: center; text-align: center;
+  border: 2px dashed rgba(0, 0, 0, .22); border-radius: 10px; padding: 16px; font-size: 22px; color: #3A3C48; overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ 01 START */
+.start-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 320px; gap: 44px; }
+.start-main { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.hero-name { font: 700 128px/1.1 var(--title-font); letter-spacing: -.035em; color: var(--accent); max-height: 290px; overflow: hidden; }
+.hero-tag { margin-top: 22px; font: 500 28px/1.3 "DD Inter"; max-height: 112px; overflow: hidden; max-width: 760px; }
+.credits { margin-top: auto; margin-bottom: 26px; font: 500 20px/1.4 "DD Inter"; color: var(--muted); max-height: 58px; overflow: hidden; }
+.credits .val { color: var(--ink); }
+.journey { align-self: stretch; margin-bottom: 26px; transform: rotate(2deg); }
+.journey-steps { margin-top: auto; font: 700 40px/1.05 var(--title-font); letter-spacing: -.02em; }
+.journey-steps .arrow { font-family: "DD Inter"; font-size: 46px; margin: 10px 0; }
+
+/* ------------------------------------------------------------------ 02 PRODUCT */
+.product-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 4fr 6fr; gap: 26px; padding: 2px 8px 8px 2px; }
+.oneliner .card-body { font-size: 36px; justify-content: flex-start; }
+.sentence { line-height: 1.22; }
+.sentence .val.slot { background: linear-gradient(transparent 58%, var(--hl) 58%); padding: 0 .08em; }
+
+/* ------------------------------------------------------------------ 05 DECIDE */
+.slide-decide .card.option { background: var(--neutral); }
+.slide-decide .card.option .lead { opacity: .9; }
+.slide-decide .card.winner { transform: translateY(-6px) rotate(-1.2deg); box-shadow: var(--card-shadow), 0 0 0 5px var(--bg), 0 0 0 8px var(--seg-here); }
+.slide-decide .card.winner::after {
+  content: ""; position: absolute; right: -16px; top: -20px; width: 60px; height: 60px; border-radius: 50%;
+  background: var(--card-ink) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / 30px no-repeat;
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+/* ------------------------------------------------------------------ 06 SCOPE */
+.rows { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 2px 8px 8px 2px; }
+.row {
+  flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: 1.05fr 64px 1.05fr 1.35fr; align-items: center; gap: 14px;
+  padding: 10px 26px; border-radius: calc(var(--radius) - 6px); color: var(--card-ink); border: var(--card-border); box-shadow: var(--card-shadow);
+}
+.row > div { min-width: 0; max-height: 100%; overflow: hidden; }
+.row-need, .row-feature { font: 600 25px/1.2 var(--title-font); }
+.row-why { font: 450 19px/1.35 "DD Inter"; }
+.row-arrow {
+  justify-self: center; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--card-ink); color: var(--neutral); font: 700 24px/1 "DD Inter";
+}
+.rows-1 .row-need, .rows-1 .row-feature, .rows-2 .row-need, .rows-2 .row-feature { font-size: 30px; }
+.rows-4 .row-need, .rows-4 .row-feature { font-size: 22px; } .rows-5 .row-need, .rows-5 .row-feature { font-size: 20px; }
+.rows-5 .row-why, .rows-4 .row-why { font-size: 17px; }
+
+/* ------------------------------------------------------------------ 07 DESIGN */
+.flow { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 42px 1fr 42px 1fr; align-items: stretch; padding: 2px 8px 8px 2px; }
+.flow-link { align-self: center; color: var(--ink); padding: 0 4px; }
+.flow-link svg { width: 34px; height: 22px; display: block; margin: 0 auto; }
+.step .mock { margin-top: 14px; }
+.step-caption { flex: none; margin-top: 12px; max-height: 56px; overflow: hidden; font: 600 18px/1.3 "DD Inter"; }
+.step .mock-empty { font-size: 22px; }
+
+/* ------------------------------------------------------------------ 09 DEMO */
+.demo-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 320px; gap: 26px; padding: 2px 8px 8px 2px; }
+.demo-panel { min-width: 0; }
+.demo-inner { flex: 1; min-height: 0; display: flex; gap: 18px; }
+.demo-inner .mock { flex: 1; }
+.demo-link {
+  flex: none; margin-top: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  width: 232px; padding: 14px; border-radius: 14px; background: #FFFFFF; color: #15161D; text-decoration: none; border: var(--frame-border);
+}
+.demo-inner:not(:has(.mock)) .demo-link { flex: 1; width: auto; flex-direction: row; gap: 28px; }
+.demo-inner:not(:has(.mock)) .qr svg { width: 220px; height: 220px; }
+.qr svg { width: 156px; height: 156px; display: block; }
+.demo-url { font: 600 14px/1.3 "DD Inter"; text-align: center; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+.minutes .steps { list-style: none; margin-top: auto; font: 600 29px/1.2 var(--title-font); letter-spacing: -.01em; }
+.minutes .steps li { padding: 14px 0; border-top: 2px solid rgba(0, 0, 0, .14); }
+
+/* ------------------------------------------------------------------ decorations (no text) */
+.deco { position: absolute; z-index: 1; pointer-events: none; }
+.deco-start { right: 400px; top: 70px; width: 120px; height: 120px; background: var(--accent-2); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); opacity: .9; }
+.deco-product, .deco-reflect { right: 64px; top: 86px; width: 130px; height: 46px; border-radius: 999px; border: 3px solid var(--ink); transform: rotate(-8deg); opacity: .8; }
+.deco-problem, .deco-build { right: 78px; top: 78px; width: 74px; height: 74px; border-radius: 50%; background: var(--c3); border: var(--card-border); }
+.deco-audience, .deco-design { right: 70px; top: 80px; width: 86px; height: 86px; background: var(--c2); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.deco-decide { right: 380px; top: 86px; width: 110px; height: 56px; background: var(--c1); border-radius: 999px 999px 999px 0; border: var(--card-border); }
+.deco-scope { right: 74px; top: 82px; width: 120px; height: 60px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 16px); opacity: .18; border-radius: 6px; }
+.deco-demo, .deco-next { right: 68px; top: 76px; width: 96px; height: 96px; border-radius: 50%;
+  background: conic-gradient(var(--accent) 0 25%, transparent 0 50%, var(--accent-2) 0 75%, transparent 0); opacity: .85; }

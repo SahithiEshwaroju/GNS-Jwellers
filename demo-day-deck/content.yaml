@@ -1,0 +1,118 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Demo Day deck — the ONLY file you edit.
+#
+#  • Fill in the text between the quotes. Leave a field "" to show the template's
+#    [bracketed placeholder] in a muted "fill me" style.
+#  • Image paths are relative to this file (or to assets/). Drop screenshots in assets/.
+#  • Every slide also takes an optional `notes:` — your own "Say it like this" script.
+#    It goes into out/speaker_notes.pdf, never onto the slides.
+#  • Then run:  python generate.py
+# ─────────────────────────────────────────────────────────────────────────────
+
+meta:
+  theme: dark            # dark | light   (or override with: python generate.py --theme light)
+
+slides:
+  # 01 / 11 • START — "We built something."
+  start:
+    product_name: ""     # [Product name]
+    tagline: ""          # [What it helps people do]
+    fellow_names: ""     # [Fellow names]
+    team_name: ""        # [Team name]
+    notes: ""
+
+  # 02 / 11 • PRODUCT — "We help [user] do [task] with [product]."
+  product:
+    user: ""             # [user]
+    task: ""             # [task]
+    product: ""          # [product] — leave empty to reuse start.product_name
+    screenshot: ""       # e.g. assets/home.png   [Product screenshot]
+    big_win: ""          # The big win: [What gets easier?]
+    notes: ""
+
+  # 03 / 11 • DISCOVER — "This problem is real."
+  problem:
+    who: ""              # 01 WHO? → [Who struggles?]
+    what_hurts: ""       # 02 WHAT HURTS? → [What happens today? Why is it hard?]
+    proof: ""            # 03 PROOF → [Real quote / research / observation]
+    surprise: ""         # What surprised us: [What we learned about the root cause]
+    notes: ""
+
+  # 04 / 11 • DISCOVER — "Who is this actually for?"
+  audience:
+    user:
+      who: ""            # [Who uses it?]
+      need: ""           # [What do they need?]
+    decision_maker:
+      who: ""            # [Who pays or approves?]
+      why: ""            # [Why?]
+    moment:
+      when: ""           # [When do they need it?]
+      success: ""        # [What is success?]
+    first_audience: ""   # Our first audience: [Specific group]
+    not_yet: ""          # • Not yet: [Other group]
+    notes: ""
+
+  # 05 / 11 • DECIDE — "Why did we pick this idea?"
+  decide:
+    option_a:
+      idea: ""           # [Idea]
+      why_not: ""        # [Why not?]
+    option_b:
+      idea: ""
+      why_not: ""
+    pick:
+      idea: ""           # [Chosen idea]
+      why_wins: ""       # [Why it wins]
+    trade_off: ""        # The trade-off: [What we gave up]
+    evidence: ""         # • Evidence: [Why we decided]
+    notes: ""
+
+  # 06 / 11 • SCOPE — "Small first. Useful first."   (1 to 5 rows)
+  scope:
+    rows:
+      - { need: "", feature: "", why: "" }   # [User need 1] → [Feature 1] [Why it matters]
+      - { need: "", feature: "", why: "" }
+      - { need: "", feature: "", why: "" }
+    not_in_v1: ""        # Not in version 1: [What can wait, and why]
+    notes: ""
+
+  # 07 / 11 • DESIGN — "Three steps. One happy user."
+  design:
+    start: { image: "", caption: "" }        # 01 START → [Entry screen]
+    do:    { image: "", caption: "" }        # 02 DO    → [Main action]
+    done:  { image: "", caption: "" }        # 03 DONE  → [Result screen]
+    design_detail: ""    # We changed [design detail] …
+    feedback: ""         # … after [feedback].
+    notes: ""
+
+  # 08 / 11 • BUILD — "Built it. Broke it. Fixed it."
+  build:
+    build: { tools: "", who: "" }            # [Tools + why] / [Who built what]
+    test:  { who_what: "", bug: "" }         # [Who tested / what] / [Bug or feedback]
+    fix:   { changed: "", retest: "" }       # [What changed] / [Retest result]
+    release_status: ""   # Release status: [Live link / hosting / blocker]
+    notes: ""
+
+  # 09 / 11 • DEMO — "Enough talking. Watch this."
+  demo:
+    image: ""            # screenshot shown in the demo panel
+    link: ""             # https://… — shown as a clickable link + QR code
+    goal: ""             # Demo goal: [What the user achieves]
+    notes: ""
+
+  # 10 / 11 • REFLECT — "What building taught us."
+  reflect:
+    changed_mind: ""     # WE CHANGED OUR MIND → [Assumption + user insight]
+    levelled_up: ""      # WE LEVELLED UP → [Skill + mistake]
+    team: ""             # WE BUILT AS A TEAM → [Each person’s contribution]
+    start_again: ""      # If we started again: [One thing we would do differently]
+    notes: ""
+
+  # 11 / 11 • NEXT — "This is just the beginning."
+  next:
+    validate: ""         # 01 VALIDATE → [Next user / pilot]
+    improve: ""          # 02 IMPROVE → [Next fix + why]
+    grow: ""             # 03 GROW → [How we reach users]
+    contact: ""          # Questions? Feedback? / [Product link or contact]
+    notes: ""

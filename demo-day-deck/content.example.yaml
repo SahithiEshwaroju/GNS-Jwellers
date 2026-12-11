@@ -1,0 +1,105 @@
+# Example content — a FICTIONAL team and product, to show what a filled deck looks like.
+# Run:  python generate.py --content content.example.yaml --out out/example/deck.pdf
+
+meta:
+  theme: dark
+
+slides:
+  start:
+    product_name: "Queueless"
+    tagline: "Pre-order your canteen lunch and skip the 20-minute queue between classes."
+    fellow_names: "Ananya Rao, Kabir Shah, Meera Nair"
+    team_name: "Byte Club"
+    notes: "Hi, we are Ananya, Kabir and Meera from Byte Club. We built Queueless to help students get lunch without losing their break to the canteen queue."
+
+  product:
+    user: "students"
+    task: "order lunch before the break and collect it in one minute"
+    product: ""            # empty: reuses "Queueless" from the start slide
+    screenshot: "assets/example/menu.png"
+    big_win: "lunch is waiting at the counter when the bell rings, not 20 minutes later."
+    notes: "Queueless lets a student order from their phone during class and pick up with a 4-digit code. The best part: no queue at all."
+
+  problem:
+    who: "Students with a 30-minute lunch break and one busy canteen."
+    what_hurts: "The queue eats 15–20 minutes, so people skip lunch or arrive late to lab."
+    proof: "We timed the queue on 5 weekdays: median 17 minutes at 1 pm. 9 of 12 students we asked had skipped lunch that week."
+    surprise: "the kitchen is fast; the bottleneck is ordering and paying at one till."
+    notes: ""
+
+  audience:
+    user:
+      who: "Second- and third-year students"
+      need: "Hot food inside a short break, paid by UPI."
+    decision_maker:
+      who: "The canteen manager"
+      why: "Fewer walk-aways at peak time and less cash handling."
+    moment:
+      when: "During the class before lunch"
+      success: "Order placed in under a minute, collected in under two."
+    first_audience: "students of one campus canteen"
+    not_yet: "staff rooms and multi-vendor food courts"
+    notes: ""
+
+  decide:
+    option_a:
+      idea: "A WhatsApp order group"
+      why_not: "Messages get lost and nobody tracks payment."
+    option_b:
+      idea: "A second billing counter"
+      why_not: "Needs another staff member the canteen can't afford."
+    pick:
+      idea: "Phone pre-order with pick-up slots"
+      why_wins: "Moves ordering and paying out of the queue entirely."
+    trade_off: "no delivery to classrooms"
+    evidence: "the till, not the kitchen, was the slowest step in our timing"
+    notes: ""
+
+  scope:
+    rows:
+      - { need: "Know what's available", feature: "Live menu with prep times", why: "No wasted orders for sold-out food" }
+      - { need: "Pay without the till", feature: "UPI checkout", why: "Removes the slowest step" }
+      - { need: "Collect fast", feature: "Pick-up slot + 4-digit code", why: "Spreads the rush across 10-minute slots" }
+    not_in_v1: "loyalty points and group orders — useful, but they don't shorten the queue."
+    notes: ""
+
+  design:
+    start: { image: "assets/example/menu.png", caption: "Pick dishes from the live menu" }
+    do:    { image: "assets/example/checkout.png", caption: "Choose a slot and pay by UPI" }
+    done:  { image: "assets/example/ready.png", caption: "Show the code, grab your tray" }
+    design_detail: "the slot picker to show only free slots"
+    feedback: "testers kept choosing full 1 pm slots"
+    notes: ""
+
+  build:
+    build:
+      tools: "Next.js + Supabase for a fast web app, no app store needed."
+      who: "Kabir: backend · Meera: UI · Ananya: payments and testing."
+    test:
+      who_what: "14 students ordered real lunches for a week."
+      bug: "Two orders shared one pick-up code."
+    fix:
+      changed: "Codes now come from the database, unique per day."
+      retest: "212 test orders, no duplicate codes."
+    release_status: "live for one canteen at queueless.example.com (pilot)"
+    notes: ""
+
+  demo:
+    image: "assets/example/menu.png"
+    link: "https://queueless.example.com"
+    goal: "order a thali in under a minute and collect it with a code."
+    notes: "Imagine you have 30 minutes for lunch. Here is how you order during class. And now you just walk up and show your code."
+
+  reflect:
+    changed_mind: "We thought cooking was slow. Timing showed the till was the real queue."
+    levelled_up: "Payments and race conditions — our duplicate-code bug taught us to test under load."
+    team: "Kabir built the API, Meera designed every screen, Ananya ran payments and the pilot."
+    start_again: "time the real problem in week one, before writing any code."
+    notes: ""
+
+  next:
+    validate: "A 4-week pilot with the main canteen and 200 students."
+    improve: "Push alerts when an order is ready, because people check too early."
+    grow: "Pitch to two more college canteens with pilot data."
+    contact: "queueless.example.com · team@queueless.example.com"
+    notes: ""

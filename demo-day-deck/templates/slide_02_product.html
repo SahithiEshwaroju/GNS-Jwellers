@@ -1,0 +1,13 @@
+<div class="product-grid">
+  <article class="card c1 oneliner">
+    <div class="card-label">THE ONE-LINER</div>
+    <div class="card-body" data-fit data-min="16" data-label="02 PRODUCT · one-liner">
+      <p class="lead sentence">We help {{ m.fill(s.f.user, "slot") }} do {{ m.fill(s.f.task, "slot") }} with {{ m.fill(s.f.product, "slot") }}.</p>
+    </div>
+  </article>
+  <article class="card neutral shot">
+    <div class="card-label">DROP IN A REAL SCREENSHOT</div>
+    {{ m.frame(s.img.screenshot, s.f.screenshot) }}
+  </article>
+</div>
+{{ m.bottom(["The big win: ", s.f.big_win], "02 PRODUCT · big_win") }}

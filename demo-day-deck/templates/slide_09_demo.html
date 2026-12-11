@@ -1,0 +1,19 @@
+<div class="demo-grid">
+  <article class="card neutral demo-panel">
+    <div class="card-label">LIVE DEMO / BACKUP VIDEO</div>
+    <div class="demo-inner{% if s.link %} has-link{% endif %}">
+      {% if s.img.demo or not s.link %}{{ m.frame(s.img.demo, s.f.image) }}{% endif %}
+      {% if s.link %}
+      <a class="demo-link" href="{{ s.link }}">
+        <span class="qr">{{ s.qr | safe }}</span>
+        <span class="demo-url">{{ s.link_label }}</span>
+      </a>
+      {% endif %}
+    </div>
+  </article>
+  <aside class="card c1 minutes">
+    <div class="card-label">2 MINUTES</div>
+    <ol class="steps"><li>1. Meet the user</li><li>2. Do the task</li><li>3. Show the win</li></ol>
+  </aside>
+</div>
+{{ m.bottom(["Demo goal: ", s.f.goal], "09 DEMO · goal") }}
