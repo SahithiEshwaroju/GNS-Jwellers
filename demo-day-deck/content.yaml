@@ -8,9 +8,9 @@ slides:
   start:
     product_name: "GNS Jewellers"
     tagline: "A jewellery catalogue with live gold-rate prices and one-tap WhatsApp enquiries, run by the shop from its own admin portal."
-    fellow_names: ""     # ← add your names, e.g. "Name 1, Name 2"
+    fellow_names: "Dubbaka Sathwik, Sahithi Eshwaroju"
     team_name: "Team GNS"
-    notes: "Hi, we are [names]. We built GNS Jewellers to help shoppers see real designs with a price guide and enquire on WhatsApp, and to help the shop run all of it themselves."
+    notes: "Hi, we are Sathwik and Sahithi. We built GNS Jewellers to help shoppers see real designs with a price guide and enquire on WhatsApp, and to help the shop run all of it themselves."
 
   product:
     user: "jewellery shoppers"
